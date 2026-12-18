@@ -1,0 +1,78 @@
+plugins {
+    id 'com.android.application'
+}
+
+def signingFile = file(
+    providers.gradleProperty('releaseSigningProperties').getOrElse(
+        System.getenv('RELEASE_TEST_SIGNING_PROPERTIES') ?:
+        "${System.getProperty('user.home')}/.pico/release-test-resources/signing.properties"
+    )
+)
+def signingValues = new Properties()
+if (signingFile.isFile()) {
+    signingFile.withInputStream { signingValues.load(it) }
+}
+
+android {
+    namespace 'io.github.come2see.releasefixture.privateapp'
+    compileSdk 35
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        applicationId 'io.github.come2see.releasefixture.privateapp'
+        minSdk 29
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+        buildConfigField 'int', 'COUNTER_STEP', '1'
+        buildConfigField 'String', 'FIXTURE_KIND', '"PRIVATE"'
+    }
+    signingConfigs {
+        release {
+            if (signingFile.isFile()) {
+                storeFile file(signingValues.getProperty('storeFile'))
+                storePassword signingValues.getProperty('storePassword')
+                keyAlias signingValues.getProperty('keyAlias')
+                keyPassword signingValues.getProperty('keyPassword')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            debuggable false
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    buildFeatures {
+        buildConfig true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.register('checkReleaseSigning') {
+    doLast {
+        if (!signingFile.isFile()) {
+            throw new GradleException(
+                'Release signing is missing. Supply RELEASE_TEST_SIGNING_PROPERTIES ' +
+                'or -PreleaseSigningProperties; see README.md. Do not use a debug key.'
+            )
+        }
+        ['storeFile', 'storePassword', 'keyAlias', 'keyPassword'].each {
+            if (!signingValues.getProperty(it)) {
+                throw new GradleException("Missing signing property: ${it}")
+            }
+        }
+        if (!file(signingValues.getProperty('storeFile')).isFile()) {
+            throw new GradleException('The configured release keystore does not exist.')
+        }
+    }
+}
+tasks.configureEach {
+    if (name == 'preReleaseBuild') {
+        dependsOn 'checkReleaseSigning'
+    }
+}
