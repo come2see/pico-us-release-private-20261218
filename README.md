@@ -1,9 +1,9 @@
 # US Release Private Fixture
 
-Small native Android 2D app for US Release CLI testing. One activity displays its
-version and a counter, with three pages: Counter (tap Add to count), History (recent
-increments, Undo and Clear), and Settings (count step and Reset). There are no SDK
-runtime dependencies, network requests, runtime permissions, native libraries, or
+Small Android Spatial app for US Release CLI testing. It uses PICO Spatial SDK
+6.3.4 and SpatialUI on PICO OS 6.3 or later. One planar Spatial window displays
+the installed version and three pages: Counter (tap Add to count), History (recent
+increments, Undo and Clear), and Settings (count step and Reset). The app has no
 backend services.
 
 ## Build
@@ -23,7 +23,9 @@ The build script can use the PICO test SDK prepared on this machine or explicit
 
 ## Signing
 
-The release is non-debuggable and requires an external test signing key.
+The release is non-debuggable. The build script requires an external test signing
+key. Running `./gradlew assembleRelease` directly without signing properties
+produces an unsigned APK for the platform build.
 The build reads `~/.pico/release-test-resources/signing.properties` by default.
 For another machine, provide `RELEASE_TEST_SIGNING_PROPERTIES` with:
 
@@ -40,7 +42,7 @@ test applications.
 
 ## Test baseline
 
-- Technical stack: `native_android` (custom stack, not Spatial SDK).
+- Technical stack: `android_spatial` (PICO Spatial SDK and SpatialUI).
 - Application ID: `io.github.come2see.releasefixture.privateapp`.
 - Initial `versionCode`: **1**; initial `versionName`: **0.1.0**.
 - Initial button behavior: **Add 1**.

@@ -9,7 +9,7 @@ app:
   # Required, max 80 characters
   slogan: "Count taps and check the installed app version."
   # Required, max 1000 characters
-  description: "A native Android test app with a counter and a version display."
+  description: "An Android Spatial test app with a counter, tap history, adjustable step, and version display."
   # Required, select exactly 1 preset content tag key (avoid vibelab_server_all_apps_type_other when a specific tag applies):
   #   - vibelab_server_vibe_app_tag_utility (Utilities)
   #   - vibelab_server_vibe_app_tag_productivity (Productivity)
@@ -28,22 +28,19 @@ app:
   # Required: JPG/PNG, 1024x1024, <= 4MB (or uri:<remote_uri>)
   icon: "assets/tally-icon.jpg"
   # Required: JPG/PNG, 2560x1440, <= 5MB (or uri:<remote_uri>)
-  landscape: "assets/tally-poster.jpg"
+  landscape: "assets/tally-spatial-poster.jpg"
   # Required: 1-7 images, JPG/PNG, 2560x1440, <= 5MB each (or uri:<remote_uri>)
   detail_images:
-    - "assets/tally-counter-start.jpg"
-    - "assets/tally-counter-counted.jpg"
-    - "assets/tally-history.jpg"
-    - "assets/tally-settings.jpg"
-    - "assets/tally-counter-step5.jpg"
+    - "assets/tally-spatial-counter.jpg"
+    - "assets/tally-spatial-settings.jpg"
   # Optional: 0-3 items; each item needs { file: "<.mp4, <= 500MB>", cover: "<JPG/PNG, 2560x1440, <= 5MB>" }
   videos: []
 
 version:
   # Required, max 50 characters (e.g. "1.0.0")
-  name: "V1.0.0"
+  name: "V1.0.1"
   # Required, max 1000 characters
-  notes: "Initial counter and version display."
+  notes: "Moved Counter, History, and Settings into a PICO Spatial window."
 
 build:
   # Required: https://github.com/<owner>/<repo>

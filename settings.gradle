@@ -10,6 +10,11 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // Official public PICO Spatial SDK Maven source; resolves anonymously.
+        maven {
+            url = uri("https://artifact.bytedance.com/repository/Volcengine")
+            name = "VolcengineMaven"
+        }
     }
 }
 rootProject.name = 'USReleasePrivateFixture'

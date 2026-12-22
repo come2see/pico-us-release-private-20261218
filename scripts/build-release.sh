@@ -31,4 +31,4 @@ fi
 export ANDROID_SDK_ROOT="$ANDROID_HOME"
 export GRADLE_USER_HOME="${RELEASE_TEST_GRADLE_USER_HOME:-$HOME/.pico/release-test-resources/gradle}"
 
-exec ./gradlew --no-daemon --console=plain assembleRelease "$@"
+exec ./gradlew --no-daemon --console=plain -PrequireReleaseSigning assembleRelease "$@"
