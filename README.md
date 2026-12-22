@@ -1,8 +1,10 @@
 # US Release Private Fixture
 
 Small native Android 2D app for US Release CLI testing. One activity displays its
-version and a counter. There are no SDK runtime dependencies, network requests,
-runtime permissions, native libraries, or backend services.
+version and a counter, with three pages: Counter (tap Add to count), History (recent
+increments, Undo and Clear), and Settings (count step and Reset). There are no SDK
+runtime dependencies, network requests, runtime permissions, native libraries, or
+backend services.
 
 ## Build
 

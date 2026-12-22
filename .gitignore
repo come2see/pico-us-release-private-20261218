@@ -13,6 +13,7 @@ signing.properties
 .env
 .env.*
 .vibelab/
-vibelab.yaml
+.pico-env.json
+/assets/
 release-assets/
 .DS_Store
